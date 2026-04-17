@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Cards</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+        body {
+            font-family: Work Sans;
+            background: #ffffff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <section class="team-section min-h-screen flex items-center justify-center">
+        <div id="container" class="container w-[1140px]">
+            <div id="row"
+                class="grid grid-cols-4 max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 max w-full gap-6">
+            </div>
+        </div>
+    </section>
+    <script>
+        const container = document.getElementById("container")
+        const row = document.getElementById("row")
+
+        const TeamList = [
+            {
+                image: "./images/Image.png",
+                name: "Gustavo Herwitz",
+                post: "Designer"
+            },
+            {
+                image: "./images/Image (1).png",
+                name: "Phillip Curtis",
+                post: "Graphic Designer"
+            },
+
+            {
+                image: "./images/Image (2).png",
+                name: "Talan Torff",
+                post: "Web Developer"
+            },
+            {
+                image: "images/Image (3).png",
+                name: "Abram Vaccaro",
+                post: "App Developer"
+            },
+
+        ]
+
+
+        TeamList.map((item, index) => {
+
+            const card = document.createElement("div");
+            card.classList.add(
+                "card",
+                "flex",
+                "flex-col",
+                "items-center",
+                "shadow-[0px_1px_10px_0px_rgba(0,0,0,0.1)]",
+            );
+
+
+            const img = document.createElement("img");
+            img.src = item.image;
+            img.classList.add("w-full");
+
+            const name = document.createElement("h3");
+            name.textContent = item.name;
+            name.classList.add("mt-[24px]", "text-xl", "font-medium");
+
+
+            const post = document.createElement("p");
+            post.textContent = item.post;
+            post.classList.add("text-[#7B7B7B]", "mt-[8px]", "mb-[15px]");
+
+            card.appendChild(img);
+            card.appendChild(name);
+            card.appendChild(post);
+
+            row.appendChild(card);
+        });
+
+    </script>
+</body>
+
+</html>
